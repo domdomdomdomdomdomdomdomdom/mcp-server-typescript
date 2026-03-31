@@ -13,6 +13,7 @@ import { BusinessDataApiModule } from "../core/modules/business-data-api/busines
 import { DomainAnalyticsApiModule } from "../core/modules/domain-analytics/domain-analytics-api.module.js";
 import { StreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/streamableHttp.js";
 import express, { Request as ExpressRequest, Response, NextFunction } from "express";
+import helmet from "helmet";
 import { randomUUID } from "node:crypto";
 import { GetPromptResult, isInitializeRequest, ReadResourceResult, ServerNotificationSchema } from "@modelcontextprotocol/sdk/types.js"
 import { name, version } from '../core/utils/version.js';
@@ -38,6 +39,7 @@ function getSessionId() {
 
 async function main() {
   const app = express();
+  app.use(helmet());
   app.use(express.json());
 
   // Basic Auth Middleware

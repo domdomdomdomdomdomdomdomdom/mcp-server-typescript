@@ -1,4 +1,5 @@
 import express, { Request as ExpressRequest, Response, NextFunction } from 'express';
+import helmet from 'helmet';
 import { randomUUID } from "node:crypto";
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/streamableHttp.js";
@@ -72,6 +73,7 @@ const cleanupInterval = setInterval(cleanupStaleConnections, CLEANUP_INTERVAL);
 
 // Create Express application
 const app = express();
+app.use(helmet());
 app.use(express.json());
 
 // Basic Auth Middleware

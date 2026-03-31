@@ -23,6 +23,9 @@ EXPOSE 3000
 # Set production environment
 ENV NODE_ENV=production
 
+# Run as non-root user for security
+USER node
+
 # Set entrypoint and default command
 ENTRYPOINT ["node", "build/main/main/cli.js"]
 CMD ["http"]

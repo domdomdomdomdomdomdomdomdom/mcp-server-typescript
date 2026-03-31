@@ -1,4 +1,5 @@
 import * as fs from 'fs';
+import * as path from 'path';
 import { defaultFieldConfiguration } from './default-field-configuration.js';
 
 export interface FieldConfiguration {
@@ -24,6 +25,12 @@ export class FieldConfigurationManager {
       if(!configPath) {
         this.config = defaultFieldConfiguration;
         return;
+      }
+
+      // Reject paths containing traversal sequences
+      const resolved = path.resolve(configPath);
+      if (resolved !== path.resolve(resolved) || configPath.includes('..')) {
+        throw new Error(`Invalid configuration path: path traversal not allowed`);
       }
 
       if (!fs.existsSync(configPath)) {
